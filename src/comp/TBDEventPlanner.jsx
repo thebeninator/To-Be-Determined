@@ -80,19 +80,20 @@ function EventPlanner() {
     // not optimal but whatever at this point
     for (var i = 0; i < invitees.length; i++) {
       var [datedEvents, scheduleEvents] = getEventsOnDay(UserCache[invitees[i]], selectedDate);
+      var datedEventsCopy = [...datedEvents];
 
       if (invitees[i] === user.id && editingEvent && editingEvent.dateHash === hashDate(selectedDate)) {
         var idx = 0;
 
-        while (idx < datedEvents.length) {
-          if (datedEvents[idx].id === editingEvent.id) break;
+        while (idx < datedEventsCopy.length) {
+          if (datedEventsCopy[idx].id === editingEvent.id) break;
           idx++;
         }
 
-        datedEvents.splice(idx, 1);        
+        datedEventsCopy.splice(idx, 1);        
       }
 
-      const events = [...datedEvents, ...scheduleEvents];
+      const events = [...datedEventsCopy, ...scheduleEvents];
 
       for (var j = 0; j < events.length; j++) {
         allEvents.push(events[j]);
