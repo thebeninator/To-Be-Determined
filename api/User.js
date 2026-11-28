@@ -1,6 +1,18 @@
 import { UserCache } from "../src/UserCache";
 import { getEventsOnDay, sortEventsByTimeRange } from "../src/Utility";
 
+function setScheduleColor(userId, day, color) {
+  try {
+    const user = UserCache[userId];
+    user.weeklySchedule[day].colour = color;
+
+    return true;
+  } catch (exception) {
+    console.error("failed to set schedule color: " + exception.message);
+    return false;   
+  }  
+}
+
 function setScheduleEvents(userId, day, events) {
   try {
     const user = UserCache[userId];
@@ -226,5 +238,6 @@ export {
   addEvent, deleteEvent, updateEvent, 
   findFreeRanges, findTimeConflicts, 
   inFreeTimeRanges, addToSchedule, 
-  removeFromSchedule, setScheduleEvents
+  removeFromSchedule, setScheduleEvents,
+  setScheduleColor
 };

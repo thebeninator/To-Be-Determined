@@ -83,7 +83,7 @@ const DaySlot = memo(function DaySlot({user, events, date}) {
   }
 
   return <div ref={ref}>
-    <ScheduleBand color={user.weeklySchedule[date.getDay()].colour}/>
+    <ScheduleBand schedule={user.weeklySchedule[date.getDay()]}/>
     <p style={hasEvents ? null: {backgroundColor: "yellow"}}> 
       {hasEvents ? "[No events]" : `Events: ${events.length ?? 0}`}
     </p>

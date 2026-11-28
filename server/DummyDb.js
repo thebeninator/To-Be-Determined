@@ -1,7 +1,7 @@
 const Event = require('./obj/Event.js');
 const Schedule = require('./obj/Schedule.js');
 
-const dayColorLookup = ["red", "blue", "green", "purple", "orange", "cyan", "black"];
+const dayColorLookup = ["#FF0000", "#0000FF", "#00FF00", "#7B00BD", "#D46E08", "#08D4D1", "#000000"];
 
 var DummyUser = {
   name: "Aaron Bob",

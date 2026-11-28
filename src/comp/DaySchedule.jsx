@@ -32,7 +32,7 @@ function DaySchedule({schedule, day}) {
   }, [user]);
 
   return (<div style={{marginBottom: "150px"}}>
-    <ScheduleBand color={schedule.colour}/>
+    <ScheduleBand schedule={schedule} day={day} hasPicker={true}/>
     <h3>{dayLookup[day]}</h3>
     
     <button 
