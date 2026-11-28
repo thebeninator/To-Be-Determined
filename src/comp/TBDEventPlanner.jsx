@@ -74,7 +74,36 @@ function EventPlanner() {
   }
 
   function renderInviteeAvailability(invitees) {
-    return invitees.map((userId, idx) => {
+    const allEvents = [];
+    const toRender = [];
+
+    // not optimal but whatever at this point
+    for (var i = 0; i < invitees.length; i++) {
+      var [datedEvents, scheduleEvents] = getEventsOnDay(UserCache[invitees[i]], selectedDate);
+
+      if (invitees[i] === user.id && editingEvent && editingEvent.dateHash === hashDate(selectedDate)) {
+        var idx = 0;
+
+        while (idx < datedEvents.length) {
+          if (datedEvents[idx].id === editingEvent.id) break;
+          idx++;
+        }
+
+        datedEvents.splice(idx, 1);        
+      }
+
+      const events = [...datedEvents, ...scheduleEvents];
+
+      for (var j = 0; j < events.length; j++) {
+        allEvents.push(events[j]);
+      }
+    }
+
+    if (invitees.length > 1) {
+      toRender.push(<p key={0}>All: {freeTimeRangeStringBuilder(allEvents)}</p>)
+    }
+
+    invitees.map((userId, idx) => {
       const isUser = user.id === userId;
       const invitedUser = UserCache[userId];
       const [datedEvents, scheduleEvents] = getEventsOnDay(invitedUser, selectedDate);
@@ -102,11 +131,13 @@ function EventPlanner() {
         timeConflict = true;
       }
 
-      return <p style={style} key={idx}>
+      toRender.push(<p style={style} key={idx+1}>
         {isUser ? "You" : invitedUser.name}: {freeTimeRangeStringBuilder(events)}
         {timeConflict ? " ⟵ Time Conflict" : ""}
-      </p>
+      </p>);
     });
+
+    return toRender;
   }
 
   function tryDeleteEvent() {
