@@ -29,7 +29,7 @@ function ScheduleBand({schedule, day, hasPicker = false}) {
       onBlur={() => {
         const success = setScheduleColor(user.id, day, color);
         if (success) {
-          updateUser({...UserCache[user.id]});
+          updateUser({...user});
         }
       }}
     />
