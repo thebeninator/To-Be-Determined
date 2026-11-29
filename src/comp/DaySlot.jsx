@@ -40,6 +40,17 @@ function getPercentAvailable(user, invited, eventTimeRange, date, editingEvent) 
     const [invitedDatedEvents, invitedScheduleEvents] = getEventsOnDay(UserCache[invited[i]], date);
     const invitedEvents = [...invitedDatedEvents, ...invitedScheduleEvents];
 
+    if (editingEvent && editingEvent.dateHash === hashDate(date)) {
+      var idx = 0;
+
+      while (idx < invitedEvents.length) {
+        if (invitedEvents[idx].id === editingEvent.id) break;
+        idx++;
+      }
+
+      invitedEvents.splice(idx, 1);
+    }
+
     if (inFreeTimeRanges(eventTimeRange, invitedEvents)) {
       totalAvailable++;
     }

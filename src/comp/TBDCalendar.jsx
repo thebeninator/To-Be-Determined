@@ -10,6 +10,7 @@ import TBDCalendarContext from "../context/TBDCalendarContext";
 import TBDScheduler from "./TBDScheduler";
 import { update } from "three/examples/jsm/libs/tween.module.js";
 import { AddToCache, UserCache } from "../UserCache";
+import Notification from "./Notification";
 
 const MONTHS = [
   "January", "February", "March", 
@@ -30,6 +31,7 @@ function TBDCalendar({onVisibleMonthChange}) {
   const [plannedEventTimeRange, setPlannedEventTimeRange] = useState([-1, -1]);
   const [plannedInvitees, setPlannedInvitees] = useState([]);
   const [editingEvent, setEditingEvent] = useState(null);
+  const [activeNotification, setActiveNotification] = useState("");
 
   const daySlotContext = {
     user, plannedEventTimeRange, plannedInvitees, 
@@ -39,7 +41,8 @@ function TBDCalendar({onVisibleMonthChange}) {
   const eventPlannerContext = {
     selectedDate, user, updateUser, 
     setPlannedEventTimeRange, setPlannedInvitees, 
-    setSelectedDate, editingEvent, setEditingEvent
+    setSelectedDate, editingEvent, setEditingEvent,
+    setActiveNotification
   };
 
   const weeklySchedulerContext = {
@@ -75,18 +78,22 @@ function TBDCalendar({onVisibleMonthChange}) {
 
   if (user) {
     return (<>   
+      <Notification text={activeNotification} setActiveNotification={setActiveNotification}/>
       <div style={{padding: "80px"}}>
         <Calendar
           // showNavigation = {false} // TODO: custom nav
           maxDetail="month"
           showNeighboringMonth = {false}
+
           onActiveStartDateChange = {({ activeStartDate, view }) => {
             if (!activeStartDate || view !== "month") return;
             onVisibleMonthChange?.(activeStartDate.getMonth());
           }}
+
           onClickMonth = {(date) => {
             if (date) onVisibleMonthChange?.(date.getMonth());
           }}
+
           tileContent = {({view, date}) => {
             if (view === 'month') {
               const [events] = getEventsOnDay(user, date);
@@ -125,7 +132,7 @@ function TBDCalendar({onVisibleMonthChange}) {
         <div>
           {/* this button setup is not very flexible but i think its OK */}
           {/* because we will not be implementing other views */}
-          <button onClick={() => {
+          <button className="view-button" onClick={() => {
             setDayInspectorActive(true);
             setWeeklySchedulerActive(false);
             setEventPlannerActive(false);
@@ -133,7 +140,7 @@ function TBDCalendar({onVisibleMonthChange}) {
             Day Inspector
           </button>
 
-          <button onClick={() => {
+          <button className="view-button" onClick={() => {
             setDayInspectorActive(false);
             setWeeklySchedulerActive(true);
             setEventPlannerActive(false);
@@ -141,7 +148,7 @@ function TBDCalendar({onVisibleMonthChange}) {
             Weekly Scheduler
           </button>
 
-          <button onClick={() => {
+          <button className="view-button" onClick={() => {
             setDayInspectorActive(false);
             setWeeklySchedulerActive(false);
             setEventPlannerActive(true);

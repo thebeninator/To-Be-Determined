@@ -80,6 +80,8 @@ function addEvent(userId, event) {
 
     user.events[hash].push(event);
 
+
+
     return true;
   } catch (exception) {
     console.error("failed to add event: " + exception.message);

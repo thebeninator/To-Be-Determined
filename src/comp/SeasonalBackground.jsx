@@ -146,8 +146,8 @@ function ParallaxCamera() {
   const pointer = useMouseParallax();
 
   useFrame(({ camera }) => {
-    camera.position.x = MathUtils.lerp(camera.position.x, pointer.current.x * 0.85, 0.035);
-    camera.position.y = MathUtils.lerp(camera.position.y, 1.25 + pointer.current.y * 0.5, 0.035);
+    camera.position.x = MathUtils.lerp(camera.position.x, pointer.current.x * 0.95, 0.035);
+    camera.position.y = MathUtils.lerp(camera.position.y, 1.25 + pointer.current.y * 0.8, 0.035);
     camera.lookAt(0, -0.25, -10);
   });
 

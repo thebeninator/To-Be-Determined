@@ -19,6 +19,9 @@ text-decoration: none;
 .transparent-backing {
 background-color: rgba(255, 255, 255, 0.89);
 padding: 1%;
+border-color: black;
+border-style: solid;
+border-width: 1px;
 }
 
 body {
@@ -157,6 +160,10 @@ background-color: white;
 border-color: black;
 border-style: solid;
 border-width: 1px;
+}
+
+.view-button {
+font-size: 25px;
 }
 
 button:hover {

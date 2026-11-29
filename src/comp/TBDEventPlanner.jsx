@@ -44,7 +44,7 @@ function EventPlanner() {
   const {
     selectedDate, user, updateUser, 
     setPlannedEventTimeRange, setPlannedInvitees,
-    editingEvent, setEditingEvent
+    editingEvent, setEditingEvent, setActiveNotification
   } = useContext(TBDCalendarContext);
   const [eventName, setEventName] = useState("");
   const [eventDescription, setEventDescription] = useState("");
@@ -82,7 +82,7 @@ function EventPlanner() {
       var [datedEvents, scheduleEvents] = getEventsOnDay(UserCache[invitees[i]], selectedDate);
       var datedEventsCopy = [...datedEvents];
 
-      if (invitees[i] === user.id && editingEvent && editingEvent.dateHash === hashDate(selectedDate)) {
+      if (editingEvent && editingEvent.dateHash === hashDate(selectedDate)) {
         var idx = 0;
 
         while (idx < datedEventsCopy.length) {
@@ -110,7 +110,7 @@ function EventPlanner() {
       const [datedEvents, scheduleEvents] = getEventsOnDay(invitedUser, selectedDate);
       var events = [...datedEvents, ...scheduleEvents];
       
-      if (isUser && editingEvent && editingEvent.dateHash === hashDate(selectedDate)) {
+      if (editingEvent && editingEvent.dateHash === hashDate(selectedDate)) {
         var idx = 0;
 
         while (idx < events.length) {
@@ -132,7 +132,7 @@ function EventPlanner() {
         timeConflict = true;
       }
 
-      toRender.push(<p style={style} key={idx+1}>
+      toRender.push(<p style={style} key={userId}>
         {isUser ? "You" : invitedUser.name}: {freeTimeRangeStringBuilder(events)}
         {timeConflict ? " ⟵ Time Conflict" : ""}
       </p>);
@@ -144,12 +144,27 @@ function EventPlanner() {
   function tryDeleteEvent() {
     const success = deleteEvent(user.id, editingEvent);
     if (success) {
-      updateUser({...user});
-      setEditingEvent(null);
-      clearEvent();
-    };  
-  }
+      for (var i = 0; i < eventInvites.length; i++) {
+        const invited = UserCache[eventInvites[i]];
 
+        if (user.id === invited.id) continue;
+
+        const [datedEvents] = getEventsOnDay(invited, selectedDate);
+        const events = [...datedEvents];
+
+        for (var j = 0; j < events.length; j++) {
+          if (events[j].id === editingEvent?.id) {
+            deleteEvent(invited.id, editingEvent);
+          }
+        } 
+
+        updateUser({...user});
+        setEditingEvent(null);
+        clearEvent();
+      }  
+    }
+  }
+  
   function tryCreateOrUpdateEvent() {
     var invalid = false;
     var invalidReason = "";
@@ -181,11 +196,50 @@ function EventPlanner() {
       eventTimeRange,
       eventInvites,
       selectedDate,
-      user.id
+      user.id,
+      editingEvent?.id
     );
     
     const success = editingEvent !== null ? updateEvent(user.id, editingEvent, event) : addEvent(user.id, event);
     if (success) {
+      for (var i = 0; i < eventInvites.length; i++) {
+        const invited = UserCache[eventInvites[i]];
+
+        if (user.id === invited.id) continue;
+
+        const [datedEvents, scheduleEvents] = getEventsOnDay(invited, selectedDate);
+        const events = [...datedEvents, ...scheduleEvents];
+
+        if (inFreeTimeRanges(eventTimeRange, events)) {
+          for (var j = 0; j < datedEvents.length; j++) {
+            if (datedEvents[j].id === editingEvent?.id) {
+              updateEvent(invited.id, editingEvent, event);
+              return;
+            }
+          }
+
+          addEvent(invited.id, event);
+          setActiveNotification(`${invited.name} has ACCEPTED your invite`);
+        } else {
+          setActiveNotification(`${invited.name} has REJECTED your invite`);
+
+          for (var i = 0; i < eventInvites.length; i++) {
+            const invited = UserCache[eventInvites[i]];
+
+            if (user.id === invited.id) continue;
+
+            const [datedEvents] = getEventsOnDay(invited, selectedDate);
+            const events = [...datedEvents];
+
+            for (var j = 0; j < events.length; j++) {
+              if (events[j].id === editingEvent?.id) {
+                deleteEvent(invited.id, editingEvent);
+              }
+            }
+          } 
+        }
+      }
+
       updateUser({...user});
       setEditingEvent(null);
       clearEvent();
