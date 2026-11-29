@@ -192,7 +192,7 @@ function EventPlanner() {
     };
   }
 
-  return (<div>
+  return (<div className={"transparent-backing"}>
     <h2>{editingEvent !== null ? "Editing event" : "Plan a new event"}</h2>
 
     <button onClick={tryCreateOrUpdateEvent}>{editingEvent !== null ? "Save" : "Create"}</button>

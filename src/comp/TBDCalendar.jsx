@@ -84,6 +84,9 @@ function TBDCalendar({onVisibleMonthChange}) {
             if (!activeStartDate || view !== "month") return;
             onVisibleMonthChange?.(activeStartDate.getMonth());
           }}
+          onClickMonth = {(date) => {
+            if (date) onVisibleMonthChange?.(date.getMonth());
+          }}
           tileContent = {({view, date}) => {
             if (view === 'month') {
               const [events] = getEventsOnDay(user, date);

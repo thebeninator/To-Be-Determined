@@ -19,32 +19,32 @@ const PALETTES = {
   spring: {
     sky: "#ededed",
     horizon: "#c4c4c4",
-    ground: "#c4c4c4",
+    ground: "#a9c9ae",
     groundShadow: "#a3a3a3",
-    tree: "#646464",
+    tree: "#cadac1",
     trunk: "#3f3f3f",
     snow: "#f5f5f5",
   },
   summer: {
     sky: "#e9e9e9",
     horizon: "#a9a9a9",
-    ground: "#eff0ba",
+    ground: "#f6f7d5",
     groundShadow: "#a6a6a6",
     tree: "#505050",
     trunk: "#303030",
     snow: "#f3f3f3",
-    water: "#a3daff",
+    water: "#bee3fc",
     foam: "#eeeeee",
   },
   fall: {
     sky: "#ffdead",
     horizon: "#999999",
-    ground: "#999999",
+    ground: "#f1e3bb",
     groundShadow: "#707070",
-    tree: "#4d4d4d",
+    tree: "#e0c090",
     trunk: "#292929",
     snow: "#eeeeee",
-    path: "#c2c2c2",
+    path: "#ffefc3",
   },
 };
 
@@ -281,7 +281,7 @@ function BareBranches({ color }) {
 
 function LeafyTree({ position, scale, palette, season }) {
   const treeRef = useRef();
-  const foliageColor = season === "fall" ? "#4a4a4a" : palette.tree;
+  const foliageColor = palette.tree;
 
   useFrame(({ clock }) => {
     if (!treeRef.current) return;
@@ -403,7 +403,7 @@ function GrassTufts({ count = 18 }) {
       {Array.from({ length: count }, (_, index) => {
         const x = seededSigned(index, 21) * 10;
         const z = -3 - seededUnit(index, 22) * 14;
-        const scale = 0.30 + seededUnit(index, 23) * 0.10;
+        const scale = 0.25 + seededUnit(index, 23) * 0.10;
 
         return (
           <group key={index} position={[x, -2.66, z]} scale={scale}>
@@ -414,7 +414,7 @@ function GrassTufts({ count = 18 }) {
                 rotation={[0, 0, (bladeIndex - 1) * 0.25]}
               >
                 <coneGeometry args={[0.045, 0.48, 4]} />
-                <meshStandardMaterial color="#555555" roughness={1} />
+                <meshStandardMaterial color="#96aa86" roughness={1} />
               </mesh>
             ))}
           </group>
@@ -444,7 +444,7 @@ function Flower({ position, scale }) {
       ))}
       <mesh position={[0, 0.46, 0]}>
         <sphereGeometry args={[0.065, 8, 6]} />
-        <meshStandardMaterial color="#5a5a5a" roughness={1} />
+        <meshStandardMaterial color="#ead5f3" roughness={1} />
       </mesh>
     </group>
   );
@@ -841,9 +841,9 @@ function TransitioningSeasonalScene({ season, onTransition }) {
   return (
     <>
       <color attach="background" args={["#e4e4e4"]} />
-      <fog attach="fog" args={["#e4e4e4", 50, 70]} />
-      <ambientLight intensity={1.25} />
-      <directionalLight position={[4, 9, 8]} intensity={1.7} />
+      <fog attach="fog" args={["#e4e4e4", 30, 90]} />
+      <ambientLight intensity={0.5} />
+      <directionalLight position={[4, 9, 8]} intensity={0.6} />
       <ParallaxCamera />
 
       {outgoingSeason && (
@@ -868,7 +868,7 @@ function SeasonalBackground({ month }) {
   const nextSeason = seasonFromMonth(month);
   const [season, setSeason] = useState(() => nextSeason || "winter");
   const [isTransitioning, setIsTransitioning] = useState(false);
-  
+
   useEffect(() => {
     if (nextSeason && nextSeason !== season) setSeason(nextSeason);
   }, [nextSeason, season]);

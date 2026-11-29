@@ -60,7 +60,7 @@ function TBDDayInspector({date, user}) {
   const [datedEvents, scheduleEvents] = getEventsOnDay(user, date);
   const events = [...datedEvents, ...scheduleEvents];
 
-  return (<div>
+  return (<div className="transparent-backing">
     {date === null ? 
     <h2>No day selected</h2> 
     : 
