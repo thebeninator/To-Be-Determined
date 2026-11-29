@@ -36,7 +36,7 @@ function CreatedEventsList() {
         // deserialized as plain text
         const date = new Date(event.date);
 
-        toRender.push(<div key={i+hashDate} >
+        toRender.push(<div key={i+hashDate} style={{paddingBottom: "5px"}}>
           <button title={hoverDescription}
             onClick={() => {
               setSelectedDate(date);

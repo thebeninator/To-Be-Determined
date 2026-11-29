@@ -18,7 +18,7 @@ const MONTHS = [
   "October", "November", "December"
 ];
 
-function TBDCalendar() {
+function TBDCalendar({onVisibleMonthChange}) {
   const [user, updateUser] = useState();
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [selectedDateEvents, setSelectedDateEvents] = useState({});
@@ -80,6 +80,10 @@ function TBDCalendar() {
           // showNavigation = {false} // TODO: custom nav
           maxDetail="month"
           showNeighboringMonth = {false}
+          onActiveStartDateChange = {({ activeStartDate, view }) => {
+            if (!activeStartDate || view !== "month") return;
+            onVisibleMonthChange?.(activeStartDate.getMonth());
+          }}
           tileContent = {({view, date}) => {
             if (view === 'month') {
               const [events] = getEventsOnDay(user, date);

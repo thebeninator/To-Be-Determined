@@ -1,23 +1,19 @@
-import { Canvas } from '@react-three/fiber';
+import { useState } from 'react';
 import TBDCalendar from './comp/TBDCalendar';
-import { BasicShadowMap, NoToneMapping } from 'three';
-import TempBox from './TempBox';
-import { Suspense } from 'react';
+import SeasonalBackground from './comp/SeasonalBackground';
 
-function App(props) {
-  return (<>
-    {/* <Canvas
-      shadows={ {type: BasicShadowMap} } 
-      camera={ {fov: 65, far: 1000, near: 0.08, isPerspectiveCamera: true, position:[0, 0, 0], rotation: [0, 0, 0] } } 
-      gl={ {toneMapping: NoToneMapping, antialias: true, powerPreference:"high-performance"} } 
-    >
-      <Suspense fallback={null}>
-        <TempBox />
-      </Suspense>
-    </Canvas> */}
-    
-    <TBDCalendar />
-  </>)
+function App() {
+  const [visibleMonth, setVisibleMonth] = useState(() => new Date().getMonth());
+
+  return (
+    <main className="app-shell">
+      <SeasonalBackground month={visibleMonth} />
+      <div className="background-overlay" aria-hidden="true" />
+      <div className="calendar-layer">
+        <TBDCalendar onVisibleMonthChange={setVisibleMonth} />
+      </div>
+    </main>
+  );
 }
 
 export default App

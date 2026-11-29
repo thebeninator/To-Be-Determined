@@ -36,7 +36,7 @@ function renderEvents(events, user) {
           : {event.name === "" ? "Unnamed Event" : event.name}
         </h4>
 
-        {event.scheduleEvent && 
+        {!event.scheduleEvent && 
           <>
             <p>Invitees: {(() => {
               const list = inviteeStringBuilder(event.invitees);
