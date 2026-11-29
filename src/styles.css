@@ -156,7 +156,7 @@ border-radius: 0;
 }
 
 button {
-background-color: white;
+background-color: rgba(255, 255, 255, 0.897);
 border-color: black;
 border-style: solid;
 border-width: 1px;

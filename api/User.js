@@ -1,6 +1,10 @@
 import { UserCache } from "../src/UserCache";
 import { getEventsOnDay, sortEventsByTimeRange } from "../src/Utility";
 
+function notifyUserChanged(userId) {
+  
+}
+
 function setScheduleColor(userId, day, color) {
   try {
     const user = UserCache[userId];
