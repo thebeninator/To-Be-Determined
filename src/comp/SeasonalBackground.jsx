@@ -108,7 +108,7 @@ const PATH_SHAPE = (() => {
   return shape;
 })();
 
-const LEAF_COLORS = ["#252525", "#4a4a4a", "#707070", "#999999"];
+const LEAF_COLORS = ["#ccb4a6", "#ad9b7f", "#c4b584", "#ebbe9a"];
 
 function seededUnit(index, offset) {
   const value = Math.sin(index * 12.9898 + offset * 78.233) * 43758.5453;
@@ -763,8 +763,8 @@ function SeasonalContent({ season, fadeRef, fadeIn }) {
       {season === "summer" && (
         <>
           <Sun position={[6.5, 5.3, -15]} summer />
-          <Cloud position={[-5.0, 4.7, -14]} scale={0.9} opacity={0.52} />
-          <Cloud position={[2.0, 5.35, -18]} scale={0.7} opacity={0.42} />
+          {/* <Cloud position={[-5.0, 4.7, -14]} scale={0.9} opacity={0.52} />
+          <Cloud position={[2.0, 5.35, -18]} scale={0.7} opacity={0.42} /> */}
           <OceanWaves />
         </>
       )}
