@@ -146,8 +146,8 @@ function ParallaxCamera() {
   const pointer = useMouseParallax();
 
   useFrame(({ camera }) => {
-    camera.position.x = MathUtils.lerp(camera.position.x, pointer.current.x * 0.95, 0.035);
-    camera.position.y = MathUtils.lerp(camera.position.y, 1.25 + pointer.current.y * 0.8, 0.035);
+    camera.position.x = MathUtils.lerp(camera.position.x, pointer.current.x * 1.2, 0.035);
+    camera.position.y = MathUtils.lerp(camera.position.y, 1.25 + pointer.current.y * 1, 0.035);
     camera.lookAt(0, -0.25, -10);
   });
 
@@ -167,11 +167,11 @@ function Sun({ position, summer = false }) {
     <group ref={sunRef} position={position}>
       <mesh>
         <sphereGeometry args={[1.35, 24, 16]} />
-        <meshBasicMaterial color="#d0d0d0" />
+        <meshBasicMaterial color={summer ? "#f8f7ad": "#d0d0d0"} />
       </mesh>
       <mesh position={[0, 0, -0.08]}>
         <ringGeometry args={[1.65, 1.78, 40]} />
-        <meshBasicMaterial color="#858585" transparent opacity={1} />
+        <meshBasicMaterial color={summer ? "#f8daad": "#d0d0d0"} transparent opacity={1} />
       </mesh>
       {Array.from({ length: 8 }, (_, index) => (
         <mesh
