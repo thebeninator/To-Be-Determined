@@ -1,6 +1,6 @@
 html, body, #root {
 background-color: transparent;
-margin: 5%;
+margin: 1%;
 /* min-height: 100%; */
 -webkit-touch-callout: none;
 -webkit-user-select: none;
@@ -164,6 +164,11 @@ border-width: 1px;
 
 .view-button {
 font-size: 25px;
+}
+
+.vb-selected {
+font-size: 25px;
+background-color: rgb(235, 235, 235);
 }
 
 button:hover {

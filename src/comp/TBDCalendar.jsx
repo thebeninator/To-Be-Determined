@@ -132,7 +132,7 @@ function TBDCalendar({onVisibleMonthChange}) {
         <div>
           {/* this button setup is not very flexible but i think its OK */}
           {/* because we will not be implementing other views */}
-          <button className="view-button" onClick={() => {
+          <button className={dayInspectorActive ? "vb-selected" : "view-button"} onClick={() => {
             setDayInspectorActive(true);
             setWeeklySchedulerActive(false);
             setEventPlannerActive(false);
@@ -140,7 +140,7 @@ function TBDCalendar({onVisibleMonthChange}) {
             Day Inspector
           </button>
 
-          <button className="view-button" onClick={() => {
+          <button className={weeklySchedulerActive ? "vb-selected" : "view-button"} onClick={() => {
             setDayInspectorActive(false);
             setWeeklySchedulerActive(true);
             setEventPlannerActive(false);
@@ -148,7 +148,7 @@ function TBDCalendar({onVisibleMonthChange}) {
             Weekly Scheduler
           </button>
 
-          <button className="view-button" onClick={() => {
+          <button className={eventPlannerActive ? "vb-selected" : "view-button"} onClick={() => {
             setDayInspectorActive(false);
             setWeeklySchedulerActive(false);
             setEventPlannerActive(true);
