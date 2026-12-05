@@ -46,7 +46,7 @@ function CreatedEventsList() {
               setEventTimeRange(event.timeRange);
               setEventInvites(event.invitees);
             }}
-          >{event.name} {`(${date.toDateString()})`}</button>
+          >{event.name === "" ? "[Unnamed Event]" : event.name} {`(${date.toDateString()})`}</button>
         </div>);
       }
     })

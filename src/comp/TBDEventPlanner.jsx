@@ -157,11 +157,11 @@ function EventPlanner() {
             deleteEvent(invited.id, editingEvent);
           }
         } 
-
-        updateUser({...user});
-        setEditingEvent(null);
-        clearEvent();
-      }  
+      }
+      
+      updateUser({...user});
+      setEditingEvent(null);
+      clearEvent();
     }
   }
   
